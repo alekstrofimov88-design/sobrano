@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7f1">
+  <meta name="description" content="Собрано — прототип сервиса организации мероприятий с подбором площадки, команды и расчётом сметы.">
+  <title>Собрано — площадки и команда для мероприятий</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="shell topbar">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">✷</span>собрано<span class="brand-dot">.</span></a>
+      <nav aria-label="Основное меню"><a href="#venues">Площадки</a><a href="#services">Услуги</a><a href="#how">Как это работает</a></nav>
+      <button class="button button-outline" id="show-estimate" type="button">Моя смета <span class="count" id="estimate-count">0</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero shell" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> ОРГАНИЗАЦИЯ МЕРОПРИЯТИЙ В МОСКВЕ</p>
+        <h1 id="main-title">Мероприятия<br><em>под ключ.</em></h1>
+        <p class="hero-text">Выбери площадку, ведущего и услуги команды. Собери всё в одной смете и оставь заявку на организацию.</p>
+        <a class="button button-accent" href="#planner">Собрать мероприятие <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="hero-photo">
+        <img src="garden.webp" alt="Накрытый стол в стеклянной оранжерее с гирляндами" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="shell planner" id="planner" aria-labelledby="planner-title">
+      <h2 id="planner-title">Что планируешь?</h2>
+      <form id="plan-form">
+        <label>Формат
+          <select name="type">
+            <option value="all">Любой формат</option>
+            <option value="party">День рождения</option>
+            <option value="wedding">Свадьба</option>
+            <option value="business">Корпоратив</option>
+            <option value="graduation">Выпускной</option>
+            <option value="rehearsal">Репетиция</option>
+          </select>
+        </label>
+        <label>Дата<input name="date" type="date" required></label>
+        <label>Гостей<input name="guests" type="number" min="1" max="120" step="1" value="30" inputmode="numeric" required></label>
+        <button class="button button-primary" type="submit">Подобрать площадку <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section class="shell section" id="venues" aria-labelledby="venues-title">
+      <div class="section-top">
+        <div><h2 id="venues-title" tabindex="-1">Выбери площадку</h2><p id="venue-status" aria-live="polite"></p></div>
+        <label class="sort">Сортировка<select id="sort"><option value="default">Рекомендованные</option><option value="price">Сначала дешевле</option><option value="capacity">По вместимости</option></select></label>
+      </div>
+      <div class="venue-grid" id="venue-grid"></div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="shell">
+        <div class="section-top"><div><h2 id="services-title">Добавь услуги команды</h2><p>Выбери, что понадобится на мероприятии. Стоимость сразу появится в смете.</p></div></div>
+        <div class="service-grid" id="service-grid"></div>
+        <div class="estimate-bar">
+          <div><p>Предварительная смета</p><strong id="total" aria-live="polite">0 ₽</strong></div>
+          <button class="button button-accent" id="open-order" type="button">Посмотреть смету <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">Как это работает</h2>
+      <ol class="steps">
+        <li><h3>Выбери место</h3><p>Укажи формат, дату и число гостей. Сравни условия и добавь подходящую площадку.</p></li>
+        <li><h3>Собери команду</h3><p>Выбери ведущего, музыку, съёмку, оформление или кейтеринг. Всё попадёт в общую смету.</p></li>
+        <li><h3>Оставь заявку</h3><p>В рабочем сервисе координатор проверит доступность на выбранную дату и согласует детали.</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">✷</span>собрано<span class="brand-dot">.</span></a>
+    <p>Прототип. Площадки, услуги и цены демонстрационные.</p>
+    <button class="link-button" id="last-request" type="button" hidden>Последняя заявка ↗</button>
+  </footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-frame">
+      <button class="close" type="button" data-action="close" aria-label="Закрыть">×</button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
